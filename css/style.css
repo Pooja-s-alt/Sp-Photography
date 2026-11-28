@@ -417,6 +417,22 @@ body {
   transition: transform 3.5s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
+/* Individual Slide Subject Centering (Desktop & Laptop) */
+.hero-fs-slide[data-index="0"] .hero-fs-img,
+.hero-fs-img-1 {
+  object-position: 35% 38%;
+}
+
+.hero-fs-slide[data-index="1"] .hero-fs-img,
+.hero-fs-img-2 {
+  object-position: 46% 48%;
+}
+
+.hero-fs-slide[data-index="2"] .hero-fs-img,
+.hero-fs-img-3 {
+  object-position: 44% 42%;
+}
+
 .hero-fs-slide.active .hero-fs-img {
   transform: scale(1.06);
 }
@@ -925,7 +941,23 @@ body {
   }
 
   .hero-fs-img {
-    object-position: center 20%;
+    object-position: center 25%;
+  }
+
+  /* Mobile Portrait Centering: Keep couple dead-center in screen */
+  .hero-fs-slide[data-index="0"] .hero-fs-img,
+  .hero-fs-img-1 {
+    object-position: 34% 30% !important;
+  }
+
+  .hero-fs-slide[data-index="1"] .hero-fs-img,
+  .hero-fs-img-2 {
+    object-position: 46% 36% !important;
+  }
+
+  .hero-fs-slide[data-index="2"] .hero-fs-img,
+  .hero-fs-img-3 {
+    object-position: 44% 34% !important;
   }
 
   .hero-fs-content {
@@ -1054,6 +1086,21 @@ body {
   .hero-fs-content .hero-buttons .btn {
     padding: 9px 10px;
     font-size: 0.72rem;
+  }
+
+  .hero-fs-slide[data-index="0"] .hero-fs-img,
+  .hero-fs-img-1 {
+    object-position: 33% 26% !important;
+  }
+
+  .hero-fs-slide[data-index="1"] .hero-fs-img,
+  .hero-fs-img-2 {
+    object-position: 46% 32% !important;
+  }
+
+  .hero-fs-slide[data-index="2"] .hero-fs-img,
+  .hero-fs-img-3 {
+    object-position: 44% 30% !important;
   }
 }
 
