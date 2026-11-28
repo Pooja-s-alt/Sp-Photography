@@ -239,8 +239,8 @@ body {
 }
 
 .brand-logo-img {
-  height: 72px;
-  max-height: 76px;
+  height: 60px;
+  max-height: 64px;
   width: auto;
   object-fit: contain;
   filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 12px rgba(212, 175, 55, 0.3));
@@ -253,7 +253,7 @@ body {
 }
 
 .navbar.scrolled .brand-logo-img {
-  height: 56px;
+  height: 48px;
 }
 
 .brand-logo-text-block {
@@ -786,44 +786,43 @@ body {
 /* 1. Laptops & Compact Desktops (Height-constrained viewports e.g. 1366x768, 1440x900) */
 @media (max-height: 850px) and (min-width: 769px) {
   .hero.hero-fullscreen {
-    padding: 85px 24px 62px;
+    padding: 76px 24px 50px;
   }
 
   .hero-fs-content .hero-badge,
   .hero-fs-content .hero-tag {
-    margin-bottom: 14px;
-    padding: 6px 20px;
+    margin-bottom: 12px;
+    padding: 6px 18px;
     font-size: 0.76rem;
     letter-spacing: 0.12em;
   }
 
   .hero-fs-content .hero-title {
-    font-size: clamp(3rem, 6vw, 4.6rem);
+    font-size: clamp(2.3rem, 4.4vw, 3.4rem);
     font-weight: 900;
-    margin-bottom: 16px;
-    line-height: 1.06;
+    margin-bottom: 14px;
+    line-height: 1.08;
   }
 
   .hero-fs-content .hero-subhead-en {
-    font-size: clamp(0.92rem, 1.3vw, 1.05rem);
-    line-height: 1.55;
-    margin-bottom: 20px;
-    max-width: 600px;
+    font-size: 0.94rem;
+    line-height: 1.5;
+    margin-bottom: 18px;
+    max-width: 580px;
   }
 
   .hero-fs-content .hero-buttons {
-    margin-bottom: 18px;
+    margin-bottom: 0;
     gap: 14px;
   }
 
   .hero-fs-content .hero-buttons .btn {
-    padding: 11px 24px;
-    font-size: 0.82rem;
+    padding: 11px 22px;
+    font-size: 0.8rem;
   }
 
   .hero-fs-content .hero-location-badge {
-    padding: 7px 18px;
-    font-size: 0.8rem;
+    display: none !important;
   }
 
   .hero-fs-scroll-hint {
@@ -831,7 +830,7 @@ body {
   }
 
   .hero-fs-bottom-bar {
-    bottom: 16px;
+    bottom: 14px;
     left: 28px;
     right: 28px;
   }
@@ -839,65 +838,69 @@ body {
 
 @media (max-height: 720px) and (min-width: 769px) {
   .hero.hero-fullscreen {
-    padding: 72px 20px 52px;
+    padding: 68px 20px 44px;
   }
 
   .hero-fs-content .hero-badge,
   .hero-fs-content .hero-tag {
-    margin-bottom: 10px;
+    margin-bottom: 8px;
     padding: 5px 16px;
     font-size: 0.72rem;
   }
 
   .hero-fs-content .hero-title {
-    font-size: clamp(2.6rem, 5.2vw, 3.8rem);
+    font-size: clamp(2rem, 3.8vw, 2.8rem);
     font-weight: 900;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     line-height: 1.08;
   }
 
   .hero-fs-content .hero-subhead-en {
     font-size: 0.86rem;
-    line-height: 1.45;
+    line-height: 1.4;
     margin-bottom: 14px;
     max-width: 520px;
   }
 
   .hero-fs-content .hero-buttons {
-    margin-bottom: 12px;
+    margin-bottom: 0;
     gap: 10px;
   }
 
   .hero-fs-content .hero-buttons .btn {
-    padding: 9px 20px;
-    font-size: 0.78rem;
+    padding: 9px 18px;
+    font-size: 0.76rem;
   }
 
   .hero-fs-content .hero-location-badge {
-    display: none;
+    display: none !important;
   }
 
   .hero-fs-bottom-bar {
-    bottom: 12px;
+    bottom: 10px;
   }
 }
 
 /* 2. Tablet & Narrow Screen Devices (Width <= 992px) */
 @media (max-width: 992px) {
   .hero.hero-fullscreen {
-    padding: 85px 20px 65px;
+    padding: 80px 20px 60px;
   }
 
   .hero-fs-content .hero-title {
-    font-size: clamp(3.2rem, 7.5vw, 4.8rem);
+    font-size: clamp(2.6rem, 6vw, 3.8rem);
     font-weight: 900;
     line-height: 1.08;
+  }
+
+  .hero-fs-content .hero-location-badge {
+    display: none !important;
   }
 
   .hero-fs-bottom-bar {
     left: 20px;
     right: 20px;
-    bottom: 18px;
+    bottom: 16px;
   }
 
   .hero-fs-caption-block {
@@ -914,13 +917,15 @@ body {
   .hero.hero-fullscreen {
     min-height: 100vh;
     min-height: 100dvh;
-    height: 100vh;
     height: 100dvh;
-    padding: 75px 16px 58px;
+    padding: 68px 16px 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .hero-fs-img {
-    object-position: center 25%;
+    object-position: center 20%;
   }
 
   .hero-fs-content {
@@ -931,26 +936,26 @@ body {
 
   .hero-fs-content .hero-badge,
   .hero-fs-content .hero-tag {
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     letter-spacing: 0.08em;
     padding: 5px 14px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     gap: 6px;
   }
 
   .hero-fs-content .hero-title {
-    font-size: clamp(2.4rem, 9.2vw, 3.5rem);
+    font-size: clamp(1.85rem, 7.2vw, 2.35rem);
     font-weight: 900;
-    line-height: 1.1;
-    margin-bottom: 14px;
+    line-height: 1.12;
+    margin-bottom: 10px;
   }
 
   .hero-fs-content .hero-subhead-en {
-    font-size: 0.88rem;
-    line-height: 1.5;
-    margin-bottom: 18px;
-    max-width: 96%;
-    color: #eee;
+    font-size: 0.84rem;
+    line-height: 1.45;
+    margin-bottom: 14px;
+    max-width: 92%;
+    color: #ddd;
   }
 
   .hero-fs-content .hero-buttons {
@@ -958,40 +963,33 @@ body {
     flex-direction: row;
     gap: 8px;
     width: 100%;
-    max-width: 340px;
-    margin-bottom: 14px;
+    max-width: 320px;
+    margin-bottom: 0;
     justify-content: center;
   }
 
   .hero-fs-content .hero-buttons .btn {
     flex: 1;
-    padding: 11px 12px;
-    font-size: 0.75rem;
+    padding: 10px 12px;
+    font-size: 0.74rem;
     white-space: nowrap;
     text-align: center;
   }
 
   .hero-fs-content .hero-location-badge {
-    padding: 6px 14px;
-    font-size: 0.72rem;
-    gap: 6px;
-  }
-
-  .hero-fs-content .hero-location-badge .loc-text {
-    font-size: 0.72rem;
-    letter-spacing: 0.05em;
+    display: none !important;
   }
 
   .hero-fs-bottom-bar {
     left: 12px;
-    right: 12px;
-    bottom: 10px;
+    right: 70px;
+    bottom: 8px;
     justify-content: space-between;
     align-items: center;
   }
 
   .hero-fs-caption-block {
-    display: none;
+    display: none !important;
   }
 
   .hero-fs-scroll-hint {
@@ -999,72 +997,63 @@ body {
   }
 
   .hero-fs-dots {
-    padding: 6px 12px;
-    gap: 6px;
+    padding: 5px 10px;
+    gap: 5px;
   }
 
   .hero-fs-dot {
-    width: 24px;
-    height: 4px;
+    width: 20px;
+    height: 3.5px;
   }
 
   .hero-fs-nav-btn {
-    width: 34px;
-    height: 34px;
+    width: 30px;
+    height: 30px;
   }
 
   .hero-fs-nav-btn svg {
-    width: 15px;
-    height: 15px;
+    width: 14px;
+    height: 14px;
   }
 }
 
 /* 4. Small Mobile Phones (Width <= 420px) */
 @media (max-width: 420px) {
   .hero.hero-fullscreen {
-    padding: 72px 14px 54px;
+    padding: 64px 12px 48px;
   }
 
   .hero-fs-content .hero-badge,
   .hero-fs-content .hero-tag {
-    font-size: 0.65rem;
+    font-size: 0.64rem;
     padding: 4px 12px;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
 
   .hero-fs-content .hero-title {
-    font-size: clamp(2.1rem, 8.8vw, 2.9rem);
+    font-size: clamp(1.65rem, 6.8vw, 1.95rem);
     font-weight: 900;
-    line-height: 1.1;
-    margin-bottom: 12px;
+    line-height: 1.12;
+    margin-bottom: 8px;
   }
 
   .hero-fs-content .hero-subhead-en {
-    font-size: 0.82rem;
-    line-height: 1.45;
-    margin-bottom: 14px;
-  }
-
-  .hero-fs-content .hero-buttons {
-    flex-direction: column;
-    width: 100%;
-    max-width: 270px;
-    gap: 8px;
+    font-size: 0.8rem;
+    line-height: 1.4;
     margin-bottom: 12px;
   }
 
-  .hero-fs-content .hero-buttons .btn {
+  .hero-fs-content .hero-buttons {
+    display: flex;
+    flex-direction: row;
+    gap: 6px;
     width: 100%;
-    padding: 10px 14px;
+    max-width: 290px;
   }
 
-  .hero-fs-content .hero-location-badge {
-    padding: 5px 12px;
-    font-size: 0.68rem;
-  }
-
-  .hero-fs-content .hero-location-badge .loc-text {
-    font-size: 0.68rem;
+  .hero-fs-content .hero-buttons .btn {
+    padding: 9px 10px;
+    font-size: 0.72rem;
   }
 }
 
@@ -2903,21 +2892,21 @@ body.modal-open {
 
   /* Floating Buttons on Mobile */
   .floating-whatsapp {
-    bottom: 18px;
-    right: 18px;
-    width: 50px;
-    height: 50px;
+    bottom: 16px;
+    right: 14px;
+    width: 44px;
+    height: 44px;
   }
 
   .side-instagram-btn {
     top: auto;
-    bottom: 78px;
-    right: 19px;
+    bottom: 68px;
+    right: 14px;
     transform: none;
     border-radius: 50%;
     padding: 0;
-    width: 48px;
-    height: 48px;
+    width: 44px;
+    height: 44px;
     border: 2px solid rgba(212, 175, 55, 0.7);
     background: transparent;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.85), 0 0 16px rgba(220, 39, 67, 0.4);
@@ -2938,15 +2927,10 @@ body.modal-open {
   }
 
   .scroll-to-top {
-    bottom: 136px;
-    right: 22px;
-    width: 42px;
-    height: 42px;
-  }
-
-  /* Hero Slider on Mobile */
-  .hero-slides-track {
-    height: 460px;
+    bottom: 120px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
   }
 
   /* Lightbox on Mobile */
@@ -2967,21 +2951,13 @@ body.modal-open {
 }
 
 @media (max-width: 480px) {
-  .hero-portrait-card {
-    max-width: 100%;
-  }
-
-  .hero-slides-track {
-    height: 390px;
-  }
-
   .brand-logo-img {
-    height: 50px;
-    max-height: 54px;
+    height: 46px;
+    max-height: 48px;
   }
 
   .navbar.scrolled .brand-logo-img {
-    height: 44px;
+    height: 40px;
   }
 
   .services-grid {
@@ -3004,20 +2980,11 @@ body.modal-open {
 
   .portfolio-filter-bar {
     gap: 8px;
-    margin-bottom: 28px;
+    margin-bottom: 24px;
   }
 
   .portfolio-filter-btn {
     font-size: 0.72rem;
     padding: 7px 12px;
-  }
-
-  .hero-buttons {
-    flex-direction: column;
-    width: 100%;
-  }
-
-  .hero-buttons .btn {
-    width: 100%;
   }
 }
