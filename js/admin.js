@@ -1,4 +1,4 @@
-/**
+﻿/**
  * SP PHOTOGRAPHY - Luxury Admin Dashboard Logic
  * Full CRUD (Create, Read, Update, Delete) for All Sections
  * Standalone CMS controller using localStorage synchronization
@@ -895,18 +895,37 @@ document.addEventListener('DOMContentLoaded', () => {
         const reader = new FileReader();
         reader.onload = (event) => {
           serviceImgBase64 = event.target.result;
-          document.getElementById('serviceImgInput').value = "(New uploaded file)";
+          document.getElementById('serviceImgInput').value = "(Uploaded from PC)";
+          const prevWrap = document.getElementById('serviceImgPreviewWrap');
+          const prevImg = document.getElementById('serviceImgPreviewImg');
+          if (prevWrap && prevImg) {
+            prevImg.src = serviceImgBase64;
+            prevWrap.style.display = 'flex';
+          }
         };
         reader.readAsDataURL(file);
       }
     });
   }
 
+  // Show preview when URL typed in service modal
+  document.getElementById('serviceImgInput')?.addEventListener('input', function () {
+    const val = this.value.trim();
+    const prevWrap = document.getElementById('serviceImgPreviewWrap');
+    const prevImg = document.getElementById('serviceImgPreviewImg');
+    if (val && val !== '(Uploaded from PC)' && prevWrap && prevImg) {
+      prevImg.src = val;
+      prevWrap.style.display = 'flex';
+    }
+  });
+
   document.getElementById('addNewServiceBtn')?.addEventListener('click', () => {
     document.getElementById('serviceEditId').value = "";
     serviceModalTitle.innerText = "Add New Service";
     serviceForm.reset();
     serviceImgBase64 = "";
+    const prevWrap = document.getElementById('serviceImgPreviewWrap');
+    if (prevWrap) prevWrap.style.display = 'none';
     serviceModal.classList.add('active');
   });
 
@@ -965,12 +984,15 @@ document.addEventListener('DOMContentLoaded', () => {
       card.style.marginBottom = '16px';
       card.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
-          <div>
-            <h4 style="font-family:var(--font-serif); color:var(--gold-primary); font-size:1.15rem;">${srv.name}</h4>
-            <span style="font-size:0.75rem; color:#888; text-transform:uppercase;">${srv.tag || srv.subtitle}</span>
-            <p style="font-size:0.85rem; color:#ccc; margin-top:8px; line-height:1.6;">${srv.desc}</p>
+          <div style="display:flex; gap:14px; align-items:flex-start; flex:1;">
+            <img src="${srv.image || 'assets/images/service_wedding.jpg'}" alt="${srv.name}" style="width:60px; height:60px; object-fit:cover; border-radius:8px; border:1px solid var(--admin-border); flex-shrink:0;" onerror="this.src='assets/images/sp_logo_transparent.png'">
+            <div style="flex:1;">
+              <h4 style="font-family:var(--font-serif); color:var(--gold-primary); font-size:1.1rem;">${srv.name}</h4>
+              <span style="font-size:0.75rem; color:#888; text-transform:uppercase;">${srv.tag || srv.subtitle}</span>
+              <p style="font-size:0.83rem; color:#ccc; margin-top:6px; line-height:1.5;">${srv.desc}</p>
+            </div>
           </div>
-          <div style="display:flex; gap:8px;">
+          <div style="display:flex; gap:8px; flex-shrink:0;">
             <button class="btn btn-secondary edit-service-btn" data-id="${srv.id}" style="padding:6px 12px; font-size:0.8rem;">
               ✏️ Edit
             </button>
@@ -996,6 +1018,13 @@ document.addEventListener('DOMContentLoaded', () => {
           document.getElementById('serviceDescInput').value = srv.desc;
           document.getElementById('serviceImgInput').value = srv.image || "";
           serviceImgBase64 = "";
+          // Show image preview
+          const prevWrap = document.getElementById('serviceImgPreviewWrap');
+          const prevImg = document.getElementById('serviceImgPreviewImg');
+          if (prevWrap && prevImg && srv.image) {
+            prevImg.src = srv.image;
+            prevWrap.style.display = 'flex';
+          }
           serviceModal.classList.add('active');
         }
       });
@@ -1024,6 +1053,10 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('packageEditId').value = "";
     packageModalTitle.innerText = "Add New Wedding Package";
     packageForm.reset();
+    var pEl = document.getElementById('packagePriceInput');
+    if (pEl) pEl.value = '';
+    var ppEl = document.getElementById('packageIsPopular');
+    if (ppEl) ppEl.checked = false;
     packageModal.classList.add('active');
   });
 
@@ -1036,6 +1069,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const editId = document.getElementById('packageEditId').value;
       const name = document.getElementById('packageNameInput').value.trim();
       const tag = document.getElementById('packageTagInput').value.trim();
+      const price = document.getElementById('packagePriceInput') ? document.getElementById('packagePriceInput').value.trim() : "";
+      const isPopular = document.getElementById('packageIsPopular') ? document.getElementById('packageIsPopular').checked : false;
       const features = document.getElementById('packageFeaturesInput').value.split('\n').map(s => s.trim()).filter(Boolean);
 
       currentData.packages = currentData.packages || [];
@@ -1045,6 +1080,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (pkg) {
           pkg.name = name;
           pkg.tag = tag;
+          pkg.price = price;
+          pkg.isPopular = isPopular;
           pkg.features = features;
           showToast(`Package "${name}" updated!`);
         }
@@ -1053,6 +1090,8 @@ document.addEventListener('DOMContentLoaded', () => {
           id: "pkg_" + Date.now(),
           name: name,
           tag: tag,
+          price: price,
+          isPopular: isPopular,
           features: features
         });
         showToast(`Package "${name}" created!`);
@@ -1107,6 +1146,10 @@ document.addEventListener('DOMContentLoaded', () => {
           document.getElementById('packageNameInput').value = pkg.name;
           document.getElementById('packageTagInput').value = pkg.tag;
           document.getElementById('packageFeaturesInput').value = pkg.features.join('\n');
+          const priceEl = document.getElementById('packagePriceInput');
+          if (priceEl) priceEl.value = pkg.price || "";
+          const popEl = document.getElementById('packageIsPopular');
+          if (popEl) popEl.checked = pkg.isPopular || false;
           packageModal.classList.add('active');
         }
       });
@@ -1140,18 +1183,37 @@ document.addEventListener('DOMContentLoaded', () => {
         const reader = new FileReader();
         reader.onload = (event) => {
           testiImgBase64 = event.target.result;
-          document.getElementById('testiImgInput').value = "(New uploaded file)";
+          document.getElementById('testiImgInput').value = "(Uploaded from PC)";
+          const prevWrap = document.getElementById('testiImgPreviewWrap');
+          const prevImg = document.getElementById('testiImgPreviewImg');
+          if (prevWrap && prevImg) {
+            prevImg.src = testiImgBase64;
+            prevWrap.style.display = 'flex';
+          }
         };
         reader.readAsDataURL(file);
       }
     });
   }
 
+  // Show preview when URL typed in testimonial modal
+  document.getElementById('testiImgInput')?.addEventListener('input', function () {
+    const val = this.value.trim();
+    const prevWrap = document.getElementById('testiImgPreviewWrap');
+    const prevImg = document.getElementById('testiImgPreviewImg');
+    if (val && val !== '(Uploaded from PC)' && prevWrap && prevImg) {
+      prevImg.src = val;
+      prevWrap.style.display = 'flex';
+    }
+  });
+
   document.getElementById('addNewTestimonialBtn')?.addEventListener('click', () => {
     document.getElementById('testimonialEditId').value = "";
     testimonialModalTitle.innerText = "Add Client Review";
     testimonialForm.reset();
     testiImgBase64 = "";
+    const prevWrap = document.getElementById('testiImgPreviewWrap');
+    if (prevWrap) prevWrap.style.display = 'none';
     testimonialModal.classList.add('active');
   });
 
@@ -1164,6 +1226,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const editId = document.getElementById('testimonialEditId').value;
       const name = document.getElementById('testiNameInput').value.trim();
       const quote = document.getElementById('testiQuoteInput').value.trim();
+      const starsEl = document.getElementById('testiStarsInput');
+      const stars = starsEl ? parseInt(starsEl.value, 10) : 5;
       const img = testiImgBase64 || document.getElementById('testiImgInput').value.trim();
 
       currentData.testimonials = currentData.testimonials || [];
@@ -1173,14 +1237,15 @@ document.addEventListener('DOMContentLoaded', () => {
         if (rev) {
           rev.name = name;
           rev.quote = quote;
-          if (img && img !== "(New uploaded file)") rev.image = img;
+          rev.stars = stars;
+          if (img && img !== "(Uploaded from PC)") rev.image = img;
           showToast(`Review for ${name} updated!`);
         }
       } else {
         currentData.testimonials.push({
           id: "rev_" + Date.now(),
           name: name,
-          stars: 5,
+          stars: stars,
           quote: quote,
           image: img || "assets/images/hero.jpg"
         });
@@ -1190,6 +1255,9 @@ document.addEventListener('DOMContentLoaded', () => {
       saveCMSData(currentData);
       populateTestimonials();
       testimonialModal.classList.remove('active');
+      const prevWrap = document.getElementById('testiImgPreviewWrap');
+      if (prevWrap) prevWrap.style.display = 'none';
+      testiImgBase64 = "";
     });
   }
 
@@ -1208,7 +1276,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <img src="${rev.image || 'assets/images/hero.jpg'}" alt="${rev.name}" style="width:50px; height:50px; border-radius:50%; object-fit:cover; border:1px solid var(--gold-primary);">
             <div>
               <h4 style="font-family:var(--font-serif); color:#fff; font-size:1.05rem;">${rev.name}</h4>
-              <div style="color:var(--gold-primary); font-size:0.85rem; margin:2px 0 6px;">★★★★★</div>
+              <div style="color:var(--gold-primary); font-size:0.85rem; margin:2px 0 6px;">${"★".repeat(rev.stars||5)}${"☆".repeat(5-(rev.stars||5))}</div>
               <p style="font-size:0.85rem; color:#bbb; line-height:1.6; max-width:600px;">&ldquo;${rev.quote}&rdquo;</p>
             </div>
           </div>
@@ -1236,7 +1304,16 @@ document.addEventListener('DOMContentLoaded', () => {
           document.getElementById('testiNameInput').value = rev.name;
           document.getElementById('testiQuoteInput').value = rev.quote;
           document.getElementById('testiImgInput').value = rev.image || "";
+          const starsEl = document.getElementById('testiStarsInput');
+          if (starsEl) starsEl.value = rev.stars || 5;
           testiImgBase64 = "";
+          // Show image preview
+          const prevWrap = document.getElementById('testiImgPreviewWrap');
+          const prevImg = document.getElementById('testiImgPreviewImg');
+          if (prevWrap && prevImg && rev.image) {
+            prevImg.src = rev.image;
+            prevWrap.style.display = 'flex';
+          }
           testimonialModal.classList.add('active');
         }
       });

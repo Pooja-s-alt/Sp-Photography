@@ -952,7 +952,7 @@
           <input type="text" id="serviceNameInput" class="form-input" placeholder="e.g. CANDID PHOTOGRAPHY" required>
         </div>
         <div class="form-group">
-          <label class="form-label" for="serviceTagInput">Subtitle / Tag</label>
+          <label class="form-label" for="serviceTagInput">Subtitle / Tag *</label>
           <input type="text" id="serviceTagInput" class="form-input" placeholder="e.g. Unscripted Joy" required>
         </div>
         <div class="form-group">
@@ -961,13 +961,16 @@
             placeholder="Explain what makes this service unique..." required></textarea>
         </div>
         <div class="form-group">
-          <label class="form-label" for="serviceImgInput">Service Cover Image Path / URL</label>
-          <input type="text" id="serviceImgInput" class="form-input" placeholder="assets/images/service_wedding.jpg"
-            required>
+          <label class="form-label" for="serviceImgFileInput">📁 Upload Service Cover Photo from PC</label>
+          <input type="file" id="serviceImgFileInput" class="form-input" accept="image/*">
         </div>
         <div class="form-group">
-          <label class="form-label" for="serviceImgFileInput">Or Upload Cover from PC</label>
-          <input type="file" id="serviceImgFileInput" class="form-input" accept="image/*">
+          <label class="form-label" for="serviceImgInput">Or Image Path / URL</label>
+          <input type="text" id="serviceImgInput" class="form-input" placeholder="assets/images/service_wedding.jpg">
+        </div>
+        <div class="image-preview-wrap" id="serviceImgPreviewWrap"
+          style="height:140px; max-width:320px; margin-bottom:12px; display:none;">
+          <img id="serviceImgPreviewImg" src="" alt="Service Cover Preview">
         </div>
         <div style="display:flex; justify-content:flex-end; gap:12px; margin-top:20px;">
           <button type="button" class="btn btn-secondary" id="cancelServiceBtn">Cancel</button>
@@ -986,21 +989,36 @@
       </div>
       <form id="packageForm">
         <input type="hidden" id="packageEditId">
-        <div class="form-group">
-          <label class="form-label" for="packageNameInput">Package Name *</label>
-          <input type="text" id="packageNameInput" class="form-input" placeholder="e.g. DIAMOND WEDDING COLLECTION"
-            required>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="packageNameInput">Package Name *</label>
+            <input type="text" id="packageNameInput" class="form-input" placeholder="e.g. DIAMOND COLLECTION" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="packageTagInput">Subtitle / Tag *</label>
+            <input type="text" id="packageTagInput" class="form-input" placeholder="e.g. Complete 2-Day Coverage"
+              required>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="packagePriceInput">Starting Price (optional)</label>
+            <input type="text" id="packagePriceInput" class="form-input" placeholder="e.g. ₹45,000 onwards">
+          </div>
+          <div class="form-group" style="display:flex; align-items:center; gap:10px; padding-top:28px;">
+            <input type="checkbox" id="packageIsPopular"
+              style="width:18px; height:18px; accent-color:var(--gold-primary);">
+            <label for="packageIsPopular" style="color:#ccc; font-size:0.9rem; cursor:pointer;">⭐ Mark as Most
+              Popular</label>
+          </div>
         </div>
         <div class="form-group">
-          <label class="form-label" for="packageTagInput">Subtitle / Tag *</label>
-          <input type="text" id="packageTagInput" class="form-input" placeholder="e.g. Complete 2-Day Coverage"
-            required>
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="packageFeaturesInput">Included Features (1 per line) *</label>
-          <textarea id="packageFeaturesInput" class="form-textarea" rows="5"
-            placeholder="Traditional Photography&#10;Cinematic 4K Highlights&#10;Drone Aerial Coverage&#10;Premium Album..."
+          <label class="form-label" for="packageFeaturesInput">Included Features * (1 per line)</label>
+          <textarea id="packageFeaturesInput" class="form-textarea" rows="6"
+            placeholder="Traditional Photography&#10;Cinematic 4K Highlights&#10;Drone Aerial Coverage&#10;Premium Album&#10;Same-day Highlights..."
             required></textarea>
+          <small style="color:#888; font-size:0.78rem; margin-top:4px; display:block;">Type each feature on a separate
+            line. These appear as bullet points in the package card.</small>
         </div>
         <div style="display:flex; justify-content:flex-end; gap:12px; margin-top:20px;">
           <button type="button" class="btn btn-secondary" id="cancelPackageBtn">Cancel</button>
@@ -1019,9 +1037,19 @@
       </div>
       <form id="testimonialForm">
         <input type="hidden" id="testimonialEditId">
-        <div class="form-group">
-          <label class="form-label" for="testiNameInput">Client / Couple Names *</label>
-          <input type="text" id="testiNameInput" class="form-input" placeholder="e.g. Arun &amp; Priya" required>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="testiNameInput">Client / Couple Names *</label>
+            <input type="text" id="testiNameInput" class="form-input" placeholder="e.g. Arun &amp; Priya" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="testiStarsInput">Star Rating</label>
+            <select id="testiStarsInput" class="form-select">
+              <option value="5">★★★★★ (5 Stars)</option>
+              <option value="4">★★★★☆ (4 Stars)</option>
+              <option value="3">★★★☆☆ (3 Stars)</option>
+            </select>
+          </div>
         </div>
         <div class="form-group">
           <label class="form-label" for="testiQuoteInput">Client Testimonial Review *</label>
@@ -1029,12 +1057,16 @@
             placeholder="Their heartfelt words about the wedding photography experience..." required></textarea>
         </div>
         <div class="form-group">
-          <label class="form-label" for="testiImgInput">Client Avatar Image Path / URL</label>
-          <input type="text" id="testiImgInput" class="form-input" placeholder="assets/images/hero.jpg">
+          <label class="form-label" for="testiImgFileInput">📁 Upload Client Photo from PC</label>
+          <input type="file" id="testiImgFileInput" class="form-input" accept="image/*">
         </div>
         <div class="form-group">
-          <label class="form-label" for="testiImgFileInput">Or Upload Avatar from PC</label>
-          <input type="file" id="testiImgFileInput" class="form-input" accept="image/*">
+          <label class="form-label" for="testiImgInput">Or Client Avatar Image Path / URL</label>
+          <input type="text" id="testiImgInput" class="form-input" placeholder="assets/images/hero.jpg">
+        </div>
+        <div class="image-preview-wrap" id="testiImgPreviewWrap"
+          style="height:100px; max-width:160px; margin-bottom:12px; display:none;">
+          <img id="testiImgPreviewImg" src="" alt="Client Avatar Preview" style="border-radius:50%;">
         </div>
         <div style="display:flex; justify-content:flex-end; gap:12px; margin-top:20px;">
           <button type="button" class="btn btn-secondary" id="cancelTestimonialBtn">Cancel</button>
