@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin Portal | SP Photography</title>
-  
+
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="assets/images/sp_logo_transparent.png">
   <meta name="robots" content="noindex, nofollow">
@@ -12,11 +13,14 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
 
   <!-- Admin Stylesheet -->
   <link rel="stylesheet" href="css/admin.css">
 </head>
+
 <body>
 
   <!-- ================= 1. SECURE LOGIN SCREEN ================= -->
@@ -31,7 +35,9 @@
       <form id="loginForm">
         <div class="form-group" style="text-align: left;">
           <label class="form-label" for="adminPin">Enter Admin Security PIN</label>
-          <input type="password" id="adminPin" class="form-input" placeholder="Enter PIN (Default: 1299)" required autocomplete="current-password" autofocus style="text-align: center; letter-spacing: 0.25em; font-size: 1.2rem;">
+          <input type="password" id="adminPin" class="form-input" placeholder="Enter PIN (Default: 1299)" required
+            autocomplete="current-password" autofocus
+            style="text-align: center; letter-spacing: 0.25em; font-size: 1.2rem;">
         </div>
         <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px; margin-top: 10px;">
           UNLOCK DASHBOARD &rarr;
@@ -45,7 +51,7 @@
 
   <!-- ================= 2. ADMIN DASHBOARD APP ================= -->
   <div class="admin-app" id="adminApp">
-    
+
     <!-- Sidebar Navigation -->
     <aside class="admin-sidebar" id="adminSidebar">
       <div class="sidebar-header">
@@ -59,61 +65,121 @@
       <ul class="sidebar-nav">
         <li>
           <button class="nav-item-btn active" data-tab="tabOverview">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
             Overview
           </button>
         </li>
         <li>
-          <button class="nav-item-btn" data-tab="tabPortfolio">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-            Portfolio Photos
-          </button>
-        </li>
-        <li>
           <button class="nav-item-btn" data-tab="tabHero">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
-            Hero &amp; Branding
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z">
+              </path>
+            </svg>
+            Hero &amp; Slides
           </button>
         </li>
         <li>
           <button class="nav-item-btn" data-tab="tabAbout">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-            About Story
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            About Story &amp; Founder
           </button>
         </li>
         <li>
           <button class="nav-item-btn" data-tab="tabServices">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+              <circle cx="12" cy="13" r="4"></circle>
+            </svg>
             Services (CRUD)
           </button>
         </li>
         <li>
-          <button class="nav-item-btn" data-tab="tabPackages">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-            Packages (CRUD)
+          <button class="nav-item-btn" data-tab="tabBehind">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="14.31" y1="8" x2="20.05" y2="17.94"></line>
+              <line x1="9.69" y1="8" x2="21.17" y2="8"></line>
+              <line x1="7.38" y1="12" x2="13.12" y2="2.06"></line>
+              <line x1="9.69" y1="16" x2="3.95" y2="6.06"></line>
+              <line x1="14.31" y1="16" x2="2.83" y2="16"></line>
+              <line x1="16.62" y1="12" x2="10.88" y2="21.94"></line>
+            </svg>
+            Behind the Camera
           </button>
         </li>
         <li>
           <button class="nav-item-btn" data-tab="tabTestimonials">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-            Reviews (CRUD)
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path
+                d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z">
+              </path>
+            </svg>
+            Client Reviews (CRUD)
+          </button>
+        </li>
+        <li>
+          <button class="nav-item-btn" data-tab="tabPortfolio">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+            Portfolio Photos (CRUD)
+          </button>
+        </li>
+        <li>
+          <button class="nav-item-btn" data-tab="tabPackages">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+              </polygon>
+            </svg>
+            Packages Modal (CRUD)
+          </button>
+        </li>
+        <li>
+          <button class="nav-item-btn" data-tab="tabCta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+            </svg>
+            CTA Pre-Footer
           </button>
         </li>
         <li>
           <button class="nav-item-btn" data-tab="tabContact">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-            Contact &amp; Social
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+              </path>
+            </svg>
+            Contact &amp; Footer
           </button>
         </li>
         <li>
           <button class="nav-item-btn" data-tab="tabInquiries">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
             Customer Inquiries
           </button>
         </li>
         <li>
           <button class="nav-item-btn" data-tab="tabSettings">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+              </path>
+            </svg>
             Settings &amp; Backup
           </button>
         </li>
@@ -124,7 +190,11 @@
           View Live Site &nearr;
         </a>
         <button class="logout-btn" id="logoutBtn" title="Logout">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
           Logout
         </button>
       </div>
@@ -132,7 +202,7 @@
 
     <!-- Main Content -->
     <main class="admin-main">
-      
+
       <div class="top-bar">
         <div style="display:flex; align-items:center; gap:12px;">
           <button class="mobile-menu-toggle" id="adminMobileToggle" aria-label="Toggle Menu">&#9776;</button>
@@ -149,34 +219,45 @@
       <div class="tab-content active" id="tabOverview">
         <div class="form-grid" style="margin-bottom: 30px;">
           <div class="card" style="text-align:center; padding:24px;">
-            <div style="font-size:0.8rem; color:var(--gold-primary); text-transform:uppercase; margin-bottom:8px;">Live Portfolio Items</div>
+            <div style="font-size:0.8rem; color:var(--gold-primary); text-transform:uppercase; margin-bottom:8px;">Live
+              Portfolio Items</div>
             <div style="font-size:2.4rem; font-weight:700; color:#fff;" id="statTotalPhotos">25</div>
           </div>
           <div class="card" style="text-align:center; padding:24px;">
-            <div style="font-size:0.8rem; color:var(--gold-primary); text-transform:uppercase; margin-bottom:8px;">Customer Inquiries</div>
+            <div style="font-size:0.8rem; color:var(--gold-primary); text-transform:uppercase; margin-bottom:8px;">
+              Customer Inquiries</div>
             <div style="font-size:2.4rem; font-weight:700; color:#fff;" id="statTotalInquiries">0</div>
           </div>
           <div class="card" style="text-align:center; padding:24px;">
-            <div style="font-size:0.8rem; color:var(--gold-primary); text-transform:uppercase; margin-bottom:8px;">Studio Phone</div>
+            <div style="font-size:0.8rem; color:var(--gold-primary); text-transform:uppercase; margin-bottom:8px;">
+              Studio Phone</div>
             <div style="font-size:1.15rem; font-weight:600; color:#fff;" id="statActivePhone">+91 82201 25055</div>
           </div>
           <div class="card" style="text-align:center; padding:24px;">
-            <div style="font-size:0.8rem; color:var(--gold-primary); text-transform:uppercase; margin-bottom:8px;">Studio Email</div>
-            <div style="font-size:1rem; font-weight:600; color:#fff;" id="statActiveEmail">sphotography1299@gmail.com</div>
+            <div style="font-size:0.8rem; color:var(--gold-primary); text-transform:uppercase; margin-bottom:8px;">
+              Studio Email</div>
+            <div style="font-size:1rem; font-weight:600; color:#fff;" id="statActiveEmail">sphotography1299@gmail.com
+            </div>
           </div>
         </div>
 
         <div class="card">
           <h3 class="card-title">Full Studio Management Capabilities</h3>
           <p style="color:#aaa; font-size:0.9rem; line-height:1.7; margin-bottom:20px;">
-            You have full <strong>ADD, EDIT, and DELETE</strong> control over every section of the SP Photography website. Any updates you save are synced instantly to the live website!
+            You have full <strong>ADD, EDIT, and DELETE</strong> control over every section of the SP Photography
+            website. Any updates you save are synced instantly to the live website!
           </p>
           <div style="display:flex; flex-wrap:wrap; gap:12px;">
-            <button class="btn btn-primary" onclick="document.querySelector('[data-tab=tabPortfolio]').click()">+ Add &amp; Manage Portfolio</button>
-            <button class="btn btn-secondary" onclick="document.querySelector('[data-tab=tabServices]').click()">+ Add &amp; Manage Services</button>
-            <button class="btn btn-secondary" onclick="document.querySelector('[data-tab=tabPackages]').click()">+ Add &amp; Manage Packages</button>
-            <button class="btn btn-secondary" onclick="document.querySelector('[data-tab=tabTestimonials]').click()">+ Add &amp; Manage Reviews</button>
-            <button class="btn btn-secondary" onclick="document.querySelector('[data-tab=tabInquiries]').click()">View Booking Inquiries</button>
+            <button class="btn btn-primary" onclick="document.querySelector('[data-tab=tabPortfolio]').click()">+ Add
+              &amp; Manage Portfolio</button>
+            <button class="btn btn-secondary" onclick="document.querySelector('[data-tab=tabServices]').click()">+ Add
+              &amp; Manage Services</button>
+            <button class="btn btn-secondary" onclick="document.querySelector('[data-tab=tabPackages]').click()">+ Add
+              &amp; Manage Packages</button>
+            <button class="btn btn-secondary" onclick="document.querySelector('[data-tab=tabTestimonials]').click()">+
+              Add &amp; Manage Reviews</button>
+            <button class="btn btn-secondary" onclick="document.querySelector('[data-tab=tabInquiries]').click()">View
+              Booking Inquiries</button>
           </div>
         </div>
       </div>
@@ -190,7 +271,8 @@
             <div class="form-grid">
               <div class="form-group">
                 <label class="form-label" for="newPhotoTitle">Photo Title / Caption *</label>
-                <input type="text" id="newPhotoTitle" class="form-input" placeholder="e.g. Royal Muhurtham Mandapam" required>
+                <input type="text" id="newPhotoTitle" class="form-input" placeholder="e.g. Royal Muhurtham Mandapam"
+                  required>
               </div>
 
               <div class="form-group">
@@ -213,7 +295,8 @@
 
               <div class="form-group">
                 <label class="form-label" for="newPhotoUrl">Or Image File Path / URL</label>
-                <input type="text" id="newPhotoUrl" class="form-input" placeholder="assets/images/portfolio/web/... or https://...">
+                <input type="text" id="newPhotoUrl" class="form-input"
+                  placeholder="assets/images/portfolio/web/... or https://...">
               </div>
             </div>
 
@@ -230,7 +313,8 @@
 
         <!-- Filter & Current Photos -->
         <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; margin-bottom:20px;">
+          <div
+            style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; margin-bottom:20px;">
             <h3 class="card-title" style="margin-bottom:0;">Live Portfolio Photos</h3>
             <div style="display:flex; align-items:center; gap:10px;">
               <label class="form-label" style="margin-bottom:0;">Filter Category:</label>
@@ -249,10 +333,10 @@
         </div>
       </div>
 
-      <!-- ================= TAB 3: HERO & BRANDING ================= -->
+      <!-- ================= TAB: HERO & BRANDING ================= -->
       <div class="tab-content" id="tabHero">
         <div class="card">
-          <h3 class="card-title">Hero Section &amp; Headlines (Edit)</h3>
+          <h3 class="card-title">Hero Section Headlines &amp; Badges (Edit)</h3>
           <form id="heroForm">
             <div class="form-group">
               <label class="form-label" for="heroTagline">Top Tagline Badge</label>
@@ -288,14 +372,141 @@
               </div>
             </div>
 
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="heroBtn1Text">Button 1 Text (Gold)</label>
+                <input type="text" id="heroBtn1Text" class="form-input" placeholder="VIEW PORTFOLIO &rarr;">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="heroBtn2Text">Button 2 Text (Outline)</label>
+                <input type="text" id="heroBtn2Text" class="form-input" placeholder="BOOK A SESSION">
+              </div>
+            </div>
+
             <button type="submit" class="btn btn-primary" style="margin-top: 14px;">
-              SAVE HERO SECTION CHANGES
+              SAVE HERO HEADLINES &amp; BUTTONS
+            </button>
+          </form>
+        </div>
+
+        <!-- Hero 3 Slides Manager Card -->
+        <div class="card">
+          <h3 class="card-title">Hero Fullscreen Slides (3 Background Photos &amp; Captions)</h3>
+          <p style="color:#aaa; font-size:0.88rem; margin-bottom:20px;">
+            Manage the 3 rotating background photos on your homepage hero slider. You can upload new photos directly
+            from your computer or specify an image URL.
+          </p>
+          <form id="heroSlidesForm">
+            <!-- Slide 1 -->
+            <div
+              style="background:rgba(255,255,255,0.02); border:1px solid var(--admin-border); border-radius:var(--radius-md); padding:18px; margin-bottom:20px;">
+              <h4 style="color:var(--gold-primary); font-size:0.95rem; margin-bottom:14px; text-transform:uppercase;">
+                Slide 1 (Beach / Coastal)</h4>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="slide1Title">Slide 1 Title</label>
+                  <input type="text" id="slide1Title" class="form-input" placeholder="COASTAL ROMANCE">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="slide1Sub">Slide 1 Subtitle</label>
+                  <input type="text" id="slide1Sub" class="form-input" placeholder="Pre-Wedding">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="slide1Tag">Slide 1 Badge Tag</label>
+                  <input type="text" id="slide1Tag" class="form-input" placeholder="FEATURED">
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="slide1File">Upload Slide 1 from Computer</label>
+                  <input type="file" id="slide1File" class="form-input" accept="image/*">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="slide1Url">Or Slide 1 Image Path/URL</label>
+                  <input type="text" id="slide1Url" class="form-input" placeholder="assets/images/hero_slide_01.jpg">
+                </div>
+              </div>
+              <div class="image-preview-wrap" style="height:120px; max-width:320px;">
+                <img id="slide1Preview" src="assets/images/hero_slide_01.jpg" alt="Slide 1 Preview">
+              </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div
+              style="background:rgba(255,255,255,0.02); border:1px solid var(--admin-border); border-radius:var(--radius-md); padding:18px; margin-bottom:20px;">
+              <h4 style="color:var(--gold-primary); font-size:0.95rem; margin-bottom:14px; text-transform:uppercase;">
+                Slide 2 (Temple / Heritage)</h4>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="slide2Title">Slide 2 Title</label>
+                  <input type="text" id="slide2Title" class="form-input" placeholder="TEMPLE HERITAGE">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="slide2Sub">Slide 2 Subtitle</label>
+                  <input type="text" id="slide2Sub" class="form-input" placeholder="Sacred Muhurtham">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="slide2Tag">Slide 2 Badge Tag</label>
+                  <input type="text" id="slide2Tag" class="form-input" placeholder="SIGNATURE">
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="slide2File">Upload Slide 2 from Computer</label>
+                  <input type="file" id="slide2File" class="form-input" accept="image/*">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="slide2Url">Or Slide 2 Image Path/URL</label>
+                  <input type="text" id="slide2Url" class="form-input" placeholder="assets/images/hero_slide_02.jpg">
+                </div>
+              </div>
+              <div class="image-preview-wrap" style="height:120px; max-width:320px;">
+                <img id="slide2Preview" src="assets/images/hero_slide_02.jpg" alt="Slide 2 Preview">
+              </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div
+              style="background:rgba(255,255,255,0.02); border:1px solid var(--admin-border); border-radius:var(--radius-md); padding:18px; margin-bottom:20px;">
+              <h4 style="color:var(--gold-primary); font-size:0.95rem; margin-bottom:14px; text-transform:uppercase;">
+                Slide 3 (Celebration / Couple)</h4>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="slide3Title">Slide 3 Title</label>
+                  <input type="text" id="slide3Title" class="form-input" placeholder="CELESTIAL VOWS">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="slide3Sub">Slide 3 Subtitle</label>
+                  <input type="text" id="slide3Sub" class="form-input" placeholder="Celebration of Love">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="slide3Tag">Slide 3 Badge Tag</label>
+                  <input type="text" id="slide3Tag" class="form-input" placeholder="EXCLUSIVE">
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="slide3File">Upload Slide 3 from Computer</label>
+                  <input type="file" id="slide3File" class="form-input" accept="image/*">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="slide3Url">Or Slide 3 Image Path/URL</label>
+                  <input type="text" id="slide3Url" class="form-input" placeholder="assets/images/hero_slide_03.jpg">
+                </div>
+              </div>
+              <div class="image-preview-wrap" style="height:120px; max-width:320px;">
+                <img id="slide3Preview" src="assets/images/hero_slide_03.jpg" alt="Slide 3 Preview">
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+              SAVE ALL 3 HERO SLIDES &amp; PHOTOS
             </button>
           </form>
         </div>
       </div>
 
-      <!-- ================= TAB 4: ABOUT STORY ================= -->
+      <!-- ================= TAB: ABOUT STORY ================= -->
       <div class="tab-content" id="tabAbout">
         <div class="card">
           <h3 class="card-title">About Studio &amp; Lead Storyteller (Edit)</h3>
@@ -317,22 +528,50 @@
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="aboutQuote">Founder's Quote</label>
+              <label class="form-label" for="aboutQuote">Highlighted Story Quote</label>
               <textarea id="aboutQuote" class="form-textarea" rows="3" required></textarea>
             </div>
 
-            <h4 style="font-size:0.85rem; color:var(--gold-primary); text-transform:uppercase; margin:24px 0 12px;">Statistics &amp; Numbers</h4>
+            <h4 style="font-size:0.85rem; color:var(--gold-primary); text-transform:uppercase; margin:24px 0 12px;">
+              Founder Photo &amp; Experience Badge</h4>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="aboutFounderFile">Upload Founder Photo from Computer</label>
+                <input type="file" id="aboutFounderFile" class="form-input" accept="image/*">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="aboutFounderImg">Or Photo Path/URL</label>
+                <input type="text" id="aboutFounderImg" class="form-input" placeholder="assets/images/sp_founder.png">
+              </div>
+            </div>
+            <div class="image-preview-wrap" style="height:150px; max-width:240px; margin-bottom:18px;">
+              <img id="aboutFounderPreview" src="assets/images/sp_founder.png" alt="Founder Portrait">
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="aboutBadgeExpNumber">Experience Badge Number</label>
+                <input type="text" id="aboutBadgeExpNumber" class="form-input" placeholder="8+">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="aboutBadgeExpLabel">Experience Badge Label</label>
+                <input type="text" id="aboutBadgeExpLabel" class="form-input" placeholder="Years of Stories">
+              </div>
+            </div>
+
+            <h4 style="font-size:0.85rem; color:var(--gold-primary); text-transform:uppercase; margin:24px 0 12px;">
+              Statistics &amp; Numbers</h4>
             <div class="form-grid">
               <div class="form-group">
                 <label class="form-label" for="statWeddings">Weddings Filmed</label>
                 <input type="text" id="statWeddings" class="form-input" required>
               </div>
               <div class="form-group">
-                <label class="form-label" for="statCouples">Happy Couples</label>
+                <label class="form-label" for="statCouples">Real Candid Smiles</label>
                 <input type="text" id="statCouples" class="form-input" required>
               </div>
               <div class="form-group">
-                <label class="form-label" for="statAwards">Honors &amp; Awards</label>
+                <label class="form-label" for="statAwards">Google Reviews Rating</label>
                 <input type="text" id="statAwards" class="form-input" required>
               </div>
             </div>
@@ -344,10 +583,11 @@
         </div>
       </div>
 
-      <!-- ================= TAB 5: SERVICES (FULL CRUD) ================= -->
+      <!-- ================= TAB: SERVICES (FULL CRUD) ================= -->
       <div class="tab-content" id="tabServices">
         <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+          <div
+            style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
             <h3 class="card-title" style="margin-bottom:0;">Services Management (Add / Edit / Delete)</h3>
             <button class="btn btn-primary" id="addNewServiceBtn">+ ADD NEW SERVICE</button>
           </div>
@@ -355,21 +595,92 @@
         </div>
       </div>
 
-      <!-- ================= TAB 6: PACKAGES (FULL CRUD) ================= -->
+      <!-- ================= TAB: BEHIND THE CAMERA ================= -->
+      <div class="tab-content" id="tabBehind">
+        <div class="card">
+          <h3 class="card-title">Behind the Camera &amp; Cinematographer Philosophy (Edit)</h3>
+          <p style="color:#aaa; font-size:0.88rem; margin-bottom:20px;">
+            Edit the storyteller section showcasing the passionate visual artists, emotional quotes, and cinematic
+            background.
+          </p>
+          <form id="behindForm">
+            <div class="form-group">
+              <label class="form-label" for="behindTag">Section Tag</label>
+              <input type="text" id="behindTag" class="form-input" placeholder="BEHIND THE CAMERA" required>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="behindTitle">Title Line 1</label>
+                <input type="text" id="behindTitle" class="form-input" placeholder="MORE THAN A PHOTOGRAPHER." required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="behindTitleSub">Title Line 2 (Italic)</label>
+                <input type="text" id="behindTitleSub" class="form-input" placeholder="We are storytellers." required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="behindDesc1">Story Paragraph 1</label>
+              <textarea id="behindDesc1" class="form-textarea" rows="3" required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="behindDesc2">Story Paragraph 2</label>
+              <textarea id="behindDesc2" class="form-textarea" rows="2" required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="behindQuote">Right Column Emotional Quote</label>
+              <textarea id="behindQuote" class="form-textarea" rows="3" required></textarea>
+            </div>
+
+            <div class="form-group" style="max-width:200px;">
+              <label class="form-label" for="behindSignature">Signature Text</label>
+              <input type="text" id="behindSignature" class="form-input" placeholder="SP">
+            </div>
+
+            <h4 style="font-size:0.85rem; color:var(--gold-primary); text-transform:uppercase; margin:24px 0 12px;">
+              Photographer / Behind Background Image</h4>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="behindImgFile">Upload Photo from Computer</label>
+                <input type="file" id="behindImgFile" class="form-input" accept="image/*">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="behindImgUrl">Or Photo Path/URL</label>
+                <input type="text" id="behindImgUrl" class="form-input" placeholder="assets/images/photographer.jpg">
+              </div>
+            </div>
+            <div class="image-preview-wrap" style="height:150px; max-width:320px;">
+              <img id="behindImgPreview" src="assets/images/photographer.jpg" alt="Behind Background">
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="margin-top: 14px;">
+              SAVE BEHIND THE CAMERA SECTION
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- ================= TAB: PACKAGES (FULL CRUD) ================= -->
       <div class="tab-content" id="tabPackages">
         <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
-            <h3 class="card-title" style="margin-bottom:0;">Wedding Collections &amp; Packages (Add / Edit / Delete)</h3>
+          <div
+            style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+            <h3 class="card-title" style="margin-bottom:0;">Wedding Collections &amp; Packages (Add / Edit / Delete)
+            </h3>
             <button class="btn btn-primary" id="addNewPackageBtn">+ ADD NEW PACKAGE</button>
           </div>
           <div id="packagesListWrap"></div>
         </div>
       </div>
 
-      <!-- ================= TAB 7: TESTIMONIALS (FULL CRUD) ================= -->
+      <!-- ================= TAB: TESTIMONIALS (FULL CRUD) ================= -->
       <div class="tab-content" id="tabTestimonials">
         <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+          <div
+            style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
             <h3 class="card-title" style="margin-bottom:0;">Client Reviews &amp; Testimonials (Add / Edit / Delete)</h3>
             <button class="btn btn-primary" id="addNewTestimonialBtn">+ ADD NEW REVIEW</button>
           </div>
@@ -377,10 +688,63 @@
         </div>
       </div>
 
-      <!-- ================= TAB 8: CONTACT & SOCIAL ================= -->
+      <!-- ================= TAB: CTA PRE-FOOTER ================= -->
+      <div class="tab-content" id="tabCta">
+        <div class="card">
+          <h3 class="card-title">Pre-Footer CTA Banner (Edit)</h3>
+          <p style="color:#aaa; font-size:0.88rem; margin-bottom:20px;">
+            Edit the high-converting banner before the footer with script typography and action buttons.
+          </p>
+          <form id="ctaForm">
+            <div class="form-group">
+              <label class="form-label" for="ctaTitle">Script Heading</label>
+              <input type="text" id="ctaTitle" class="form-input" placeholder="Let's create something beautiful."
+                required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="ctaSubtitle">Subtitle Paragraph</label>
+              <textarea id="ctaSubtitle" class="form-textarea" rows="3" required></textarea>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="ctaBtn1Text">Button 1 Label (Gold)</label>
+                <input type="text" id="ctaBtn1Text" class="form-input" placeholder="CHECK YOUR DATE &rarr;" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ctaBtn2Text">Button 2 Label (WhatsApp)</label>
+                <input type="text" id="ctaBtn2Text" class="form-input" placeholder="WHATSAPP US" required>
+              </div>
+            </div>
+
+            <h4 style="font-size:0.85rem; color:var(--gold-primary); text-transform:uppercase; margin:24px 0 12px;">
+              Banner Background Image</h4>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="ctaImgFile">Upload Background Image from Computer</label>
+                <input type="file" id="ctaImgFile" class="form-input" accept="image/*">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ctaImgUrl">Or Image Path/URL</label>
+                <input type="text" id="ctaImgUrl" class="form-input" placeholder="assets/images/service_prewedding.jpg">
+              </div>
+            </div>
+            <div class="image-preview-wrap" style="height:150px; max-width:320px;">
+              <img id="ctaImgPreview" src="assets/images/service_prewedding.jpg" alt="CTA Background Preview">
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="margin-top: 14px;">
+              SAVE CTA BANNER CHANGES
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- ================= TAB: CONTACT & FOOTER ================= -->
       <div class="tab-content" id="tabContact">
         <div class="card">
-          <h3 class="card-title">Studio Contact &amp; Social Links (Edit)</h3>
+          <h3 class="card-title">Studio Contact &amp; Footer Info (Edit)</h3>
           <form id="contactForm">
             <div class="form-grid">
               <div class="form-group">
@@ -420,6 +784,18 @@
 
             <div class="form-grid">
               <div class="form-group">
+                <label class="form-label" for="contactFacebook">Facebook URL</label>
+                <input type="url" id="contactFacebook" class="form-input" placeholder="https://facebook.com">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="contactYoutube">YouTube URL</label>
+                <input type="url" id="contactYoutube" class="form-input" placeholder="https://youtube.com">
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
                 <label class="form-label" for="contactAddress1">Address Line 1</label>
                 <input type="text" id="contactAddress1" class="form-input" required>
               </div>
@@ -435,8 +811,20 @@
               <input type="text" id="contactHours" class="form-input" required>
             </div>
 
+            <h4 style="font-size:0.85rem; color:var(--gold-primary); text-transform:uppercase; margin:24px 0 12px;">
+              Footer Bio &amp; Copyright</h4>
+            <div class="form-group">
+              <label class="form-label" for="contactFooterBio">Footer Brand Bio / Summary</label>
+              <textarea id="contactFooterBio" class="form-textarea" rows="3" required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="contactCopyright">Footer Copyright Text</label>
+              <input type="text" id="contactCopyright" class="form-input" required>
+            </div>
+
             <button type="submit" class="btn btn-primary" style="margin-top: 14px;">
-              SAVE CONTACT &amp; SOCIAL DETAILS
+              SAVE CONTACT &amp; FOOTER DETAILS
             </button>
           </form>
         </div>
@@ -447,7 +835,8 @@
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
             <h3 class="card-title" style="margin-bottom:0;">Customer Booking Leads</h3>
-            <button class="btn btn-danger" id="clearInquiriesBtn" style="font-size:0.8rem; padding:6px 12px;">Clear Inquiries Log</button>
+            <button class="btn btn-danger" id="clearInquiriesBtn" style="font-size:0.8rem; padding:6px 12px;">Clear
+              Inquiries Log</button>
           </div>
           <div style="overflow-x:auto;">
             <table class="inquiries-table">
@@ -474,7 +863,8 @@
           <form id="changePinForm">
             <div class="form-group" style="max-width: 320px;">
               <label class="form-label" for="newPinInput">Change Admin Security PIN</label>
-              <input type="password" id="newPinInput" class="form-input" placeholder="New PIN / Password" required minlength="4">
+              <input type="password" id="newPinInput" class="form-input" placeholder="New PIN / Password" required
+                minlength="4">
             </div>
             <button type="submit" class="btn btn-primary">UPDATE SECURITY PIN</button>
           </form>
@@ -483,7 +873,8 @@
         <div class="card">
           <h3 class="card-title">Data Backup &amp; Restore</h3>
           <p style="color:#aaa; font-size:0.9rem; line-height:1.7; margin-bottom:20px;">
-            You can download a complete JSON backup of all your photos, settings, and descriptions. You can also restore this backup anytime on any computer.
+            You can download a complete JSON backup of all your photos, settings, and descriptions. You can also restore
+            this backup anytime on any computer.
           </p>
           <div style="display:flex; flex-wrap:wrap; gap:16px; align-items:center;">
             <button class="btn btn-primary" id="exportBackupBtn">
@@ -566,11 +957,13 @@
         </div>
         <div class="form-group">
           <label class="form-label" for="serviceDescInput">Description *</label>
-          <textarea id="serviceDescInput" class="form-textarea" rows="3" placeholder="Explain what makes this service unique..." required></textarea>
+          <textarea id="serviceDescInput" class="form-textarea" rows="3"
+            placeholder="Explain what makes this service unique..." required></textarea>
         </div>
         <div class="form-group">
           <label class="form-label" for="serviceImgInput">Service Cover Image Path / URL</label>
-          <input type="text" id="serviceImgInput" class="form-input" placeholder="assets/images/service_wedding.jpg" required>
+          <input type="text" id="serviceImgInput" class="form-input" placeholder="assets/images/service_wedding.jpg"
+            required>
         </div>
         <div class="form-group">
           <label class="form-label" for="serviceImgFileInput">Or Upload Cover from PC</label>
@@ -595,15 +988,19 @@
         <input type="hidden" id="packageEditId">
         <div class="form-group">
           <label class="form-label" for="packageNameInput">Package Name *</label>
-          <input type="text" id="packageNameInput" class="form-input" placeholder="e.g. DIAMOND WEDDING COLLECTION" required>
+          <input type="text" id="packageNameInput" class="form-input" placeholder="e.g. DIAMOND WEDDING COLLECTION"
+            required>
         </div>
         <div class="form-group">
           <label class="form-label" for="packageTagInput">Subtitle / Tag *</label>
-          <input type="text" id="packageTagInput" class="form-input" placeholder="e.g. Complete 2-Day Coverage" required>
+          <input type="text" id="packageTagInput" class="form-input" placeholder="e.g. Complete 2-Day Coverage"
+            required>
         </div>
         <div class="form-group">
           <label class="form-label" for="packageFeaturesInput">Included Features (1 per line) *</label>
-          <textarea id="packageFeaturesInput" class="form-textarea" rows="5" placeholder="Traditional Photography&#10;Cinematic 4K Highlights&#10;Drone Aerial Coverage&#10;Premium Album..." required></textarea>
+          <textarea id="packageFeaturesInput" class="form-textarea" rows="5"
+            placeholder="Traditional Photography&#10;Cinematic 4K Highlights&#10;Drone Aerial Coverage&#10;Premium Album..."
+            required></textarea>
         </div>
         <div style="display:flex; justify-content:flex-end; gap:12px; margin-top:20px;">
           <button type="button" class="btn btn-secondary" id="cancelPackageBtn">Cancel</button>
@@ -628,7 +1025,8 @@
         </div>
         <div class="form-group">
           <label class="form-label" for="testiQuoteInput">Client Testimonial Review *</label>
-          <textarea id="testiQuoteInput" class="form-textarea" rows="4" placeholder="Their heartfelt words about the wedding photography experience..." required></textarea>
+          <textarea id="testiQuoteInput" class="form-textarea" rows="4"
+            placeholder="Their heartfelt words about the wedding photography experience..." required></textarea>
         </div>
         <div class="form-group">
           <label class="form-label" for="testiImgInput">Client Avatar Image Path / URL</label>
@@ -652,4 +1050,5 @@
   <!-- Admin Script -->
   <script src="js/admin.js"></script>
 </body>
+
 </html>

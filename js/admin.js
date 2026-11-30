@@ -14,16 +14,61 @@ const DEFAULT_CMS_DATA = {
     subtitle: "Capturing sacred wedding rituals, candid emotions, and timeless family moments with cinematic artistry across Ramanathapuram & Tamil Nadu.",
     tagline: "8+ Years of Visual Artistry | Based in Ramanathapuram",
     location: "Sathirakudi • Ramanathapuram",
-    experienceYears: "8+ Years"
+    experienceYears: "8+ Years",
+    btn1Text: "VIEW PORTFOLIO →",
+    btn2Text: "BOOK A SESSION",
+    slides: [
+      {
+        id: 0,
+        title: "COASTAL ROMANCE",
+        sub: "Pre-Wedding",
+        tag: "FEATURED",
+        img: "assets/images/hero_slide_01.jpg"
+      },
+      {
+        id: 1,
+        title: "TEMPLE HERITAGE",
+        sub: "Sacred Muhurtham",
+        tag: "SIGNATURE",
+        img: "assets/images/hero_slide_02.jpg"
+      },
+      {
+        id: 2,
+        title: "CELESTIAL VOWS",
+        sub: "Celebration of Love",
+        tag: "EXCLUSIVE",
+        img: "assets/images/hero_slide_03.jpg"
+      }
+    ]
   },
   about: {
     title: "WE DON'T JUST TAKE PHOTOGRAPHS.",
     titleSub: "We preserve feelings.",
     description: "At SP Photography, we capture the genuine emotions, beautiful details, and unforgettable moments that make your love story uniquely yours.",
     quote: "We don't merely click pictures; we safeguard the heartbeats, the quiet glances across the mandapam, and the joyful tears that define your most sacred day. Every frame is crafted with artistic integrity and timeless elegance.",
+    founderImg: "assets/images/sp_founder.png",
+    founderExpNumber: "8+",
+    founderExpLabel: "Years of Stories",
     statWeddings: "500+",
-    statCouples: "1000+",
-    statAwards: "15+"
+    statCouples: "100%",
+    statAwards: "5.0 ★"
+  },
+  behind: {
+    tag: "BEHIND THE CAMERA",
+    title: "MORE THAN A PHOTOGRAPHER.",
+    titleSub: "We are storytellers.",
+    desc1: "We believe the best photographs aren't always perfectly posed. Sometimes it's the tear in a father's eye. A mother's quiet blessing. A burst of nervous laughter. Two hands holding each other a little tighter. These are the moments we live to preserve.",
+    desc2: "SP Photography is about capturing your celebration honestly, beautifully, and authentically.",
+    quote: "Behind every single photograph lives a profound emotion. The pride shining in a father's eyes. The tender warmth of a mother's embrace. The quiet reverence between two souls before the sacred fire. Those are the genuine feelings we immortalize.",
+    signature: "SP",
+    img: "assets/images/photographer.jpg"
+  },
+  cta: {
+    title: "Let's create something beautiful.",
+    subtitle: "Your wedding is a once-in-a-lifetime masterpiece. Let us preserve it with the artistry and devotion it deserves.",
+    btn1Text: "CHECK YOUR DATE →",
+    btn2Text: "WHATSAPP US",
+    img: "assets/images/service_prewedding.jpg"
   },
   contact: {
     phoneDisplay: "+91 82201 25055",
@@ -32,9 +77,13 @@ const DEFAULT_CMS_DATA = {
     email: "sphotography1299@gmail.com",
     instagramUrl: "https://www.instagram.com/__sp_photography____",
     instagramHandle: "@__sp_photography____",
+    facebookUrl: "https://facebook.com",
+    youtubeUrl: "https://youtube.com",
     addressLine1: "Sathirakudi",
     addressLine2: "Ramanathapuram, Tamil Nadu - 623527",
-    workingHours: "Mon - Sun: 8:00 AM - 9:00 PM"
+    workingHours: "Mon - Sun: 8:00 AM - 9:00 PM",
+    footerBio: "Preserving precious moments and heartfelt emotions across Ramanathapuram, Sathirakudi, Tamil Nadu, and destination weddings worldwide.",
+    copyright: "© 2026 SP Photography. All rights reserved."
   },
   services: [
     {
@@ -231,6 +280,24 @@ function getCMSData() {
         data.hero.subtitle = "Capturing sacred wedding rituals, candid emotions, and timeless family moments with cinematic artistry across Ramanathapuram & Tamil Nadu.";
         changed = true;
       }
+      if (!data.hero.slides || !Array.isArray(data.hero.slides) || data.hero.slides.length < 3) {
+        data.hero.slides = DEFAULT_CMS_DATA.hero.slides;
+        changed = true;
+      }
+      if (!data.hero.btn1Text) { data.hero.btn1Text = "VIEW PORTFOLIO →"; changed = true; }
+      if (!data.hero.btn2Text) { data.hero.btn2Text = "BOOK A SESSION"; changed = true; }
+    }
+    if (!data.about) data.about = DEFAULT_CMS_DATA.about;
+    if (!data.about.founderImg) { data.about.founderImg = DEFAULT_CMS_DATA.about.founderImg; changed = true; }
+    if (!data.about.founderExpNumber) { data.about.founderExpNumber = DEFAULT_CMS_DATA.about.founderExpNumber; changed = true; }
+    if (!data.about.founderExpLabel) { data.about.founderExpLabel = DEFAULT_CMS_DATA.about.founderExpLabel; changed = true; }
+    if (!data.behind) { data.behind = DEFAULT_CMS_DATA.behind; changed = true; }
+    if (!data.cta) { data.cta = DEFAULT_CMS_DATA.cta; changed = true; }
+    if (data.contact) {
+      if (!data.contact.footerBio) { data.contact.footerBio = DEFAULT_CMS_DATA.contact.footerBio; changed = true; }
+      if (!data.contact.copyright) { data.contact.copyright = DEFAULT_CMS_DATA.contact.copyright; changed = true; }
+      if (!data.contact.facebookUrl) { data.contact.facebookUrl = DEFAULT_CMS_DATA.contact.facebookUrl; changed = true; }
+      if (!data.contact.youtubeUrl) { data.contact.youtubeUrl = DEFAULT_CMS_DATA.contact.youtubeUrl; changed = true; }
     }
     if (changed) {
       localStorage.setItem('sp_photography_cms_data', JSON.stringify(data));
@@ -353,12 +420,42 @@ document.addEventListener('DOMContentLoaded', () => {
     mobileToggle.addEventListener('click', () => sidebar.classList.toggle('open'));
   }
 
+  // Helper to connect file inputs and image previews
+  function setupImageUpload(fileInputId, textInputId, previewImgId) {
+    const fileInput = document.getElementById(fileInputId);
+    const textInput = document.getElementById(textInputId);
+    const previewImg = document.getElementById(previewImgId);
+
+    if (fileInput && previewImg) {
+      fileInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            previewImg.src = ev.target.result;
+            if (textInput) textInput.value = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+    }
+
+    if (textInput && previewImg) {
+      textInput.addEventListener('input', () => {
+        const val = textInput.value.trim();
+        if (val) previewImg.src = val;
+      });
+    }
+  }
+
   // Populate Everything
   function loadAllSections() {
     currentData = getCMSData();
     populateOverview();
     populateHero();
     populateAbout();
+    populateBehind();
+    populateCta();
     populateContact();
     populatePortfolio();
     populateServices();
@@ -383,7 +480,40 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('heroSubtitle').value = currentData.hero.subtitle || "";
     document.getElementById('heroLocation').value = currentData.hero.location || "";
     document.getElementById('heroExperience').value = currentData.hero.experienceYears || "";
+    const b1 = document.getElementById('heroBtn1Text');
+    if (b1) b1.value = currentData.hero.btn1Text || "VIEW PORTFOLIO →";
+    const b2 = document.getElementById('heroBtn2Text');
+    if (b2) b2.value = currentData.hero.btn2Text || "BOOK A SESSION";
+
+    // Populate 3 Slides
+    const slides = currentData.hero.slides || DEFAULT_CMS_DATA.hero.slides;
+    if (slides[0]) {
+      const s1t = document.getElementById('slide1Title'); if (s1t) s1t.value = slides[0].title || "";
+      const s1s = document.getElementById('slide1Sub'); if (s1s) s1s.value = slides[0].sub || "";
+      const s1g = document.getElementById('slide1Tag'); if (s1g) s1g.value = slides[0].tag || "";
+      const s1u = document.getElementById('slide1Url'); if (s1u) s1u.value = slides[0].img || "";
+      const s1p = document.getElementById('slide1Preview'); if (s1p && slides[0].img) s1p.src = slides[0].img;
+    }
+    if (slides[1]) {
+      const s2t = document.getElementById('slide2Title'); if (s2t) s2t.value = slides[1].title || "";
+      const s2s = document.getElementById('slide2Sub'); if (s2s) s2s.value = slides[1].sub || "";
+      const s2g = document.getElementById('slide2Tag'); if (s2g) s2g.value = slides[1].tag || "";
+      const s2u = document.getElementById('slide2Url'); if (s2u) s2u.value = slides[1].img || "";
+      const s2p = document.getElementById('slide2Preview'); if (s2p && slides[1].img) s2p.src = slides[1].img;
+    }
+    if (slides[2]) {
+      const s3t = document.getElementById('slide3Title'); if (s3t) s3t.value = slides[2].title || "";
+      const s3s = document.getElementById('slide3Sub'); if (s3s) s3s.value = slides[2].sub || "";
+      const s3g = document.getElementById('slide3Tag'); if (s3g) s3g.value = slides[2].tag || "";
+      const s3u = document.getElementById('slide3Url'); if (s3u) s3u.value = slides[2].img || "";
+      const s3p = document.getElementById('slide3Preview'); if (s3p && slides[2].img) s3p.src = slides[2].img;
+    }
   }
+
+  // Setup Slide Image Upload Handlers
+  setupImageUpload('slide1File', 'slide1Url', 'slide1Preview');
+  setupImageUpload('slide2File', 'slide2Url', 'slide2Preview');
+  setupImageUpload('slide3File', 'slide3Url', 'slide3Preview');
 
   const heroForm = document.getElementById('heroForm');
   if (heroForm) {
@@ -395,6 +525,41 @@ document.addEventListener('DOMContentLoaded', () => {
       currentData.hero.subtitle = document.getElementById('heroSubtitle').value.trim();
       currentData.hero.location = document.getElementById('heroLocation').value.trim();
       currentData.hero.experienceYears = document.getElementById('heroExperience').value.trim();
+      const b1 = document.getElementById('heroBtn1Text');
+      if (b1) currentData.hero.btn1Text = b1.value.trim();
+      const b2 = document.getElementById('heroBtn2Text');
+      if (b2) currentData.hero.btn2Text = b2.value.trim();
+      saveCMSData(currentData);
+    });
+  }
+
+  const heroSlidesForm = document.getElementById('heroSlidesForm');
+  if (heroSlidesForm) {
+    heroSlidesForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      currentData.hero.slides = [
+        {
+          id: 0,
+          title: document.getElementById('slide1Title').value.trim(),
+          sub: document.getElementById('slide1Sub').value.trim(),
+          tag: document.getElementById('slide1Tag').value.trim(),
+          img: document.getElementById('slide1Url').value.trim() || 'assets/images/hero_slide_01.jpg'
+        },
+        {
+          id: 1,
+          title: document.getElementById('slide2Title').value.trim(),
+          sub: document.getElementById('slide2Sub').value.trim(),
+          tag: document.getElementById('slide2Tag').value.trim(),
+          img: document.getElementById('slide2Url').value.trim() || 'assets/images/hero_slide_02.jpg'
+        },
+        {
+          id: 2,
+          title: document.getElementById('slide3Title').value.trim(),
+          sub: document.getElementById('slide3Sub').value.trim(),
+          tag: document.getElementById('slide3Tag').value.trim(),
+          img: document.getElementById('slide3Url').value.trim() || 'assets/images/hero_slide_03.jpg'
+        }
+      ];
       saveCMSData(currentData);
     });
   }
@@ -405,10 +570,20 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('aboutTitleSub').value = currentData.about.titleSub || "";
     document.getElementById('aboutDesc').value = currentData.about.description || "";
     document.getElementById('aboutQuote').value = currentData.about.quote || "";
+    const fImg = document.getElementById('aboutFounderImg');
+    if (fImg) fImg.value = currentData.about.founderImg || "assets/images/sp_founder.png";
+    const fPrev = document.getElementById('aboutFounderPreview');
+    if (fPrev) fPrev.src = currentData.about.founderImg || "assets/images/sp_founder.png";
+    const bNum = document.getElementById('aboutBadgeExpNumber');
+    if (bNum) bNum.value = currentData.about.founderExpNumber || "8+";
+    const bLab = document.getElementById('aboutBadgeExpLabel');
+    if (bLab) bLab.value = currentData.about.founderExpLabel || "Years of Stories";
     document.getElementById('statWeddings').value = currentData.about.statWeddings || "";
     document.getElementById('statCouples').value = currentData.about.statCouples || "";
     document.getElementById('statAwards').value = currentData.about.statAwards || "";
   }
+
+  setupImageUpload('aboutFounderFile', 'aboutFounderImg', 'aboutFounderPreview');
 
   const aboutForm = document.getElementById('aboutForm');
   if (aboutForm) {
@@ -418,6 +593,12 @@ document.addEventListener('DOMContentLoaded', () => {
       currentData.about.titleSub = document.getElementById('aboutTitleSub').value.trim();
       currentData.about.description = document.getElementById('aboutDesc').value.trim();
       currentData.about.quote = document.getElementById('aboutQuote').value.trim();
+      const fImg = document.getElementById('aboutFounderImg');
+      if (fImg) currentData.about.founderImg = fImg.value.trim() || "assets/images/sp_founder.png";
+      const bNum = document.getElementById('aboutBadgeExpNumber');
+      if (bNum) currentData.about.founderExpNumber = bNum.value.trim();
+      const bLab = document.getElementById('aboutBadgeExpLabel');
+      if (bLab) currentData.about.founderExpLabel = bLab.value.trim();
       currentData.about.statWeddings = document.getElementById('statWeddings').value.trim();
       currentData.about.statCouples = document.getElementById('statCouples').value.trim();
       currentData.about.statAwards = document.getElementById('statAwards').value.trim();
@@ -425,7 +606,67 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 4. Contact & Social
+  // 4. Behind the Camera Section
+  function populateBehind() {
+    if (!currentData.behind) currentData.behind = DEFAULT_CMS_DATA.behind;
+    const tagEl = document.getElementById('behindTag'); if (tagEl) tagEl.value = currentData.behind.tag || "";
+    const titEl = document.getElementById('behindTitle'); if (titEl) titEl.value = currentData.behind.title || "";
+    const subEl = document.getElementById('behindTitleSub'); if (subEl) subEl.value = currentData.behind.titleSub || "";
+    const d1El = document.getElementById('behindDesc1'); if (d1El) d1El.value = currentData.behind.desc1 || "";
+    const d2El = document.getElementById('behindDesc2'); if (d2El) d2El.value = currentData.behind.desc2 || "";
+    const qEl = document.getElementById('behindQuote'); if (qEl) qEl.value = currentData.behind.quote || "";
+    const sEl = document.getElementById('behindSignature'); if (sEl) sEl.value = currentData.behind.signature || "";
+    const uEl = document.getElementById('behindImgUrl'); if (uEl) uEl.value = currentData.behind.img || "assets/images/photographer.jpg";
+    const pEl = document.getElementById('behindImgPreview'); if (pEl) pEl.src = currentData.behind.img || "assets/images/photographer.jpg";
+  }
+
+  setupImageUpload('behindImgFile', 'behindImgUrl', 'behindImgPreview');
+
+  const behindForm = document.getElementById('behindForm');
+  if (behindForm) {
+    behindForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      currentData.behind = currentData.behind || {};
+      currentData.behind.tag = document.getElementById('behindTag').value.trim();
+      currentData.behind.title = document.getElementById('behindTitle').value.trim();
+      currentData.behind.titleSub = document.getElementById('behindTitleSub').value.trim();
+      currentData.behind.desc1 = document.getElementById('behindDesc1').value.trim();
+      currentData.behind.desc2 = document.getElementById('behindDesc2').value.trim();
+      currentData.behind.quote = document.getElementById('behindQuote').value.trim();
+      currentData.behind.signature = document.getElementById('behindSignature').value.trim();
+      currentData.behind.img = document.getElementById('behindImgUrl').value.trim() || 'assets/images/photographer.jpg';
+      saveCMSData(currentData);
+    });
+  }
+
+  // 5. CTA Pre-Footer Section
+  function populateCta() {
+    if (!currentData.cta) currentData.cta = DEFAULT_CMS_DATA.cta;
+    const tEl = document.getElementById('ctaTitle'); if (tEl) tEl.value = currentData.cta.title || "";
+    const sEl = document.getElementById('ctaSubtitle'); if (sEl) sEl.value = currentData.cta.subtitle || "";
+    const b1El = document.getElementById('ctaBtn1Text'); if (b1El) b1El.value = currentData.cta.btn1Text || "";
+    const b2El = document.getElementById('ctaBtn2Text'); if (b2El) b2El.value = currentData.cta.btn2Text || "";
+    const uEl = document.getElementById('ctaImgUrl'); if (uEl) uEl.value = currentData.cta.img || "assets/images/service_prewedding.jpg";
+    const pEl = document.getElementById('ctaImgPreview'); if (pEl) pEl.src = currentData.cta.img || "assets/images/service_prewedding.jpg";
+  }
+
+  setupImageUpload('ctaImgFile', 'ctaImgUrl', 'ctaImgPreview');
+
+  const ctaForm = document.getElementById('ctaForm');
+  if (ctaForm) {
+    ctaForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      currentData.cta = currentData.cta || {};
+      currentData.cta.title = document.getElementById('ctaTitle').value.trim();
+      currentData.cta.subtitle = document.getElementById('ctaSubtitle').value.trim();
+      currentData.cta.btn1Text = document.getElementById('ctaBtn1Text').value.trim();
+      currentData.cta.btn2Text = document.getElementById('ctaBtn2Text').value.trim();
+      currentData.cta.img = document.getElementById('ctaImgUrl').value.trim() || 'assets/images/service_prewedding.jpg';
+      saveCMSData(currentData);
+    });
+  }
+
+  // 6. Contact & Footer
   function populateContact() {
     document.getElementById('contactPhone').value = currentData.contact.phoneDisplay || "";
     document.getElementById('contactPhoneRaw').value = currentData.contact.phoneRaw || "";
@@ -433,9 +674,15 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('contactEmail').value = currentData.contact.email || "";
     document.getElementById('contactInstagram').value = currentData.contact.instagramUrl || "";
     document.getElementById('contactInstaHandle').value = currentData.contact.instagramHandle || "";
+    const fb = document.getElementById('contactFacebook'); if (fb) fb.value = currentData.contact.facebookUrl || "https://facebook.com";
+    const yt = document.getElementById('contactYoutube'); if (yt) yt.value = currentData.contact.youtubeUrl || "https://youtube.com";
     document.getElementById('contactAddress1').value = currentData.contact.addressLine1 || "";
     document.getElementById('contactAddress2').value = currentData.contact.addressLine2 || "";
     document.getElementById('contactHours').value = currentData.contact.workingHours || "";
+    const fBio = document.getElementById('contactFooterBio');
+    if (fBio) fBio.value = currentData.contact.footerBio || "";
+    const fCopy = document.getElementById('contactCopyright');
+    if (fCopy) fCopy.value = currentData.contact.copyright || "© 2026 SP Photography. All rights reserved.";
   }
 
   const contactForm = document.getElementById('contactForm');
@@ -448,9 +695,17 @@ document.addEventListener('DOMContentLoaded', () => {
       currentData.contact.email = document.getElementById('contactEmail').value.trim();
       currentData.contact.instagramUrl = document.getElementById('contactInstagram').value.trim();
       currentData.contact.instagramHandle = document.getElementById('contactInstaHandle').value.trim();
+      const fb = document.getElementById('contactFacebook'); if (fb) currentData.contact.facebookUrl = fb.value.trim();
+      const yt = document.getElementById('contactYoutube'); if (yt) currentData.contact.youtubeUrl = yt.value.trim();
+      document.getElementById('contactAddress1').value = currentData.contact.addressLine1 || "";
+      document.getElementById('contactAddress2').value = currentData.contact.addressLine2 || "";
       currentData.contact.addressLine1 = document.getElementById('contactAddress1').value.trim();
       currentData.contact.addressLine2 = document.getElementById('contactAddress2').value.trim();
       currentData.contact.workingHours = document.getElementById('contactHours').value.trim();
+      const fBio = document.getElementById('contactFooterBio');
+      if (fBio) currentData.contact.footerBio = fBio.value.trim();
+      const fCopy = document.getElementById('contactCopyright');
+      if (fCopy) currentData.contact.copyright = fCopy.value.trim();
       saveCMSData(currentData);
       populateOverview();
     });

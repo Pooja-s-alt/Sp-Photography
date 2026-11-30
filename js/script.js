@@ -489,6 +489,26 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         const locBadgeEl = document.querySelector('.hero-location-badge .loc-text');
         if (locBadgeEl && cms.hero.location) locBadgeEl.innerText = cms.hero.location;
+
+        // Hero CTA buttons
+        const heroBtn1 = document.querySelector('.hero-buttons .btn-gold');
+        if (heroBtn1 && cms.hero.btn1Text) heroBtn1.innerHTML = cms.hero.btn1Text;
+        const heroBtn2 = document.querySelector('.hero-buttons .btn-outline');
+        if (heroBtn2 && cms.hero.btn2Text) heroBtn2.innerText = cms.hero.btn2Text;
+
+        // Hero 3 Background Slides
+        if (cms.hero.slides && Array.isArray(cms.hero.slides)) {
+          const slideEls = document.querySelectorAll('.hero-fs-slide');
+          cms.hero.slides.forEach((sl, idx) => {
+            if (slideEls[idx]) {
+              if (sl.title) slideEls[idx].setAttribute('data-title', sl.title);
+              if (sl.sub) slideEls[idx].setAttribute('data-sub', sl.sub);
+              if (sl.tag) slideEls[idx].setAttribute('data-tag', sl.tag);
+              const imgEl = slideEls[idx].querySelector('.hero-fs-img');
+              if (imgEl && sl.img) imgEl.src = sl.img;
+            }
+          });
+        }
       }
 
       // 2. About updates
@@ -499,12 +519,65 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         const aboutDescEl = document.querySelector('.about-desc-en');
         if (aboutDescEl && cms.about.description) aboutDescEl.innerText = cms.about.description;
+        const quoteEl = document.querySelector('.about-desc-en[style*="border-left"]');
+        if (quoteEl && cms.about.quote) quoteEl.innerHTML = `&ldquo;${cms.about.quote}&rdquo;`;
+
+        // Founder portrait & experience badge
+        const fImg = document.querySelector('.about-img');
+        if (fImg && cms.about.founderImg) {
+          fImg.src = cms.about.founderImg;
+          const parentCard = document.querySelector('.about-image-card');
+          if (parentCard) parentCard.setAttribute('data-img-src', cms.about.founderImg);
+        }
+        const bNum = document.querySelector('.about-badge-exp .number');
+        if (bNum && cms.about.founderExpNumber) bNum.innerText = cms.about.founderExpNumber;
+        const bLab = document.querySelector('.about-badge-exp .label');
+        if (bLab && cms.about.founderExpLabel) bLab.innerText = cms.about.founderExpLabel;
+
         const stats = document.querySelectorAll('.feature-stat .stat-num');
         if (stats.length >= 3) {
           if (cms.about.statWeddings) stats[0].innerText = cms.about.statWeddings;
           if (cms.about.statCouples) stats[1].innerText = cms.about.statCouples;
           if (cms.about.statAwards) stats[2].innerText = cms.about.statAwards;
         }
+      }
+
+      // 2.5 Behind the Camera updates
+      if (cms.behind) {
+        const bTag = document.querySelector('.behind-left .section-tag');
+        if (bTag && cms.behind.tag) bTag.innerText = cms.behind.tag;
+        const bTitle = document.querySelector('.behind-title');
+        if (bTitle && cms.behind.title) {
+          bTitle.innerHTML = `${cms.behind.title} <em>${cms.behind.titleSub || ''}</em>`;
+        }
+        const bDescs = document.querySelectorAll('.behind-desc-en');
+        if (bDescs[0] && cms.behind.desc1) bDescs[0].innerText = cms.behind.desc1;
+        if (bDescs[1] && cms.behind.desc2) bDescs[1].innerText = cms.behind.desc2;
+        const bQuote = document.querySelector('.behind-right p');
+        if (bQuote && cms.behind.quote) bQuote.innerHTML = `&ldquo;${cms.behind.quote}&rdquo;`;
+        const bSig = document.querySelector('.behind-signature');
+        if (bSig && cms.behind.signature) bSig.innerText = cms.behind.signature;
+        const bImg = document.querySelector('.behind-bg-img');
+        if (bImg && cms.behind.img) bImg.src = cms.behind.img;
+      }
+
+      // 2.8 CTA Pre-Footer updates
+      if (cms.cta) {
+        const cTitle = document.querySelector('.cta-script-title');
+        if (cTitle && cms.cta.title) cTitle.innerText = cms.cta.title;
+        const cSub = document.querySelector('.cta-banner-content p');
+        if (cSub && cms.cta.subtitle) cSub.innerText = cms.cta.subtitle;
+        const cBtn1 = document.querySelector('.cta-buttons .btn-gold');
+        if (cBtn1 && cms.cta.btn1Text) cBtn1.innerHTML = cms.cta.btn1Text;
+        const cBtn2 = document.querySelector('.cta-buttons .btn-whatsapp');
+        if (cBtn2 && cms.cta.btn2Text) {
+          const svg = cBtn2.querySelector('svg');
+          cBtn2.innerHTML = '';
+          if (svg) cBtn2.appendChild(svg);
+          cBtn2.appendChild(document.createTextNode(' ' + cms.cta.btn2Text));
+        }
+        const cImg = document.querySelector('.cta-banner-img');
+        if (cImg && cms.cta.img) cImg.src = cms.cta.img;
       }
 
       // 3. Contact & Social updates
@@ -528,10 +601,21 @@ document.addEventListener('DOMContentLoaded', () => {
             a.innerText = cms.contact.email;
           }
         });
-        // Instagram links
+        // Social links
         document.querySelectorAll('a[href*="instagram.com"]').forEach(a => {
           if (cms.contact.instagramUrl) a.setAttribute('href', cms.contact.instagramUrl);
         });
+        if (cms.contact.facebookUrl) {
+          document.querySelectorAll('a[aria-label="Facebook"]').forEach(a => a.setAttribute('href', cms.contact.facebookUrl));
+        }
+        if (cms.contact.youtubeUrl) {
+          document.querySelectorAll('a[aria-label="YouTube"]').forEach(a => a.setAttribute('href', cms.contact.youtubeUrl));
+        }
+        // Footer bio & copyright
+        const fBio = document.querySelector('.footer-bio');
+        if (fBio && cms.contact.footerBio) fBio.innerText = cms.contact.footerBio;
+        const fCopy = document.querySelector('.footer-bottom div:first-child');
+        if (fCopy && cms.contact.copyright) fCopy.innerText = cms.contact.copyright;
       }
 
       // 4. Portfolio updates (renders any photos added/deleted in admin panel)
